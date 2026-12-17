@@ -4,8 +4,8 @@ class HotelCard extends StatelessWidget {
   final String imagePath;
   final String hotelName;
   final String location;
-  final String rating;
-  final String price;
+  final double rating;
+  final double price;
   final VoidCallback onTap;
 
   const HotelCard({
@@ -21,20 +21,68 @@ class HotelCard extends StatelessWidget {
   @override
   Widget build(BuildContext context) {
     return Card(
-      clipBehavior: Clip.antiAlias,
+      margin: const EdgeInsets.only(bottom: 16),
       elevation: 3,
+      clipBehavior: Clip.antiAlias,
+      shape: RoundedRectangleBorder(
+        borderRadius: BorderRadius.circular(16),
+      ),
       child: InkWell(
         onTap: onTap,
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
           children: [
-            SizedBox(
-              height: 360,
-              width: double.infinity,
-              child: Image.asset(
-                imagePath,
-                fit: BoxFit.cover,
-              ),
+            Stack(
+              children: [
+                Image.asset(
+                  imagePath,
+                  height: 190,
+                  width: double.infinity,
+                  fit: BoxFit.cover,
+                  errorBuilder: (context, error, stackTrace) {
+                    return Container(
+                      height: 190,
+                      width: double.infinity,
+                      color: Colors.grey.shade300,
+                      child: const Icon(
+                        Icons.hotel,
+                        size: 60,
+                        color: Colors.grey,
+                      ),
+                    );
+                  },
+                ),
+                Positioned(
+                  top: 12,
+                  right: 12,
+                  child: Container(
+                    padding: const EdgeInsets.symmetric(
+                      horizontal: 10,
+                      vertical: 6,
+                    ),
+                    decoration: BoxDecoration(
+                      color: Colors.white,
+                      borderRadius: BorderRadius.circular(20),
+                    ),
+                    child: Row(
+                      children: [
+                        const Icon(
+                          Icons.star,
+                          color: Colors.amber,
+                          size: 18,
+                        ),
+                        const SizedBox(width: 4),
+                        Text(
+                          rating.toString(),
+                          style: const TextStyle(
+                            fontWeight: FontWeight.bold,
+                          ),
+                        ),
+                      ],
+                    ),
+                  ),
+                ),
+              ],
             ),
             Padding(
               padding: const EdgeInsets.all(16),
@@ -44,55 +92,58 @@ class HotelCard extends StatelessWidget {
                   Text(
                     hotelName,
                     style: const TextStyle(
-                      fontSize: 20,
+                      fontSize: 18,
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 8),
-
                   Row(
                     children: [
                       const Icon(
                         Icons.location_on_outlined,
+                        color: Colors.grey,
                         size: 18,
                       ),
-
                       const SizedBox(width: 4),
-
                       Expanded(
                         child: Text(
                           location,
-                          overflow: TextOverflow.ellipsis,
+                          style: TextStyle(
+                            color: Colors.grey.shade600,
+                            fontSize: 14,
+                          ),
                         ),
                       ),
-
-                      const Icon(
-                        Icons.star,
-                        size: 18,
-                        color: Colors.amber,
-                      ),
-
-                      const SizedBox(width: 4),
-
-                      Text(rating),
                     ],
                   ),
-
                   const SizedBox(height: 12),
-
                   Row(
                     mainAxisAlignment: MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
-                        '$price / night',
+                        '\$${price.toStringAsFixed(0)} / night',
                         style: const TextStyle(
-                          fontSize: 18,
+                          fontSize: 17,
                           fontWeight: FontWeight.bold,
+                          color: Colors.blue,
                         ),
                       ),
-                      const Icon(
-                        Icons.arrow_forward,
+                      const Row(
+                        children: [
+                          Text(
+                            'View details',
+                            style: TextStyle(
+                              color: Colors.blue,
+                              fontWeight: FontWeight.w600,
+                            ),
+                          ),
+                          SizedBox(width: 4),
+                          Icon(
+                            Icons.arrow_forward,
+                            color: Colors.blue,
+                            size: 18,
+                          ),
+                        ],
                       ),
                     ],
                   ),

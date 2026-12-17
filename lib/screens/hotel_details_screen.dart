@@ -1,4 +1,5 @@
 import 'package:flutter/material.dart';
+import 'booking_screen.dart';
 
 class HotelDetailsScreen extends StatefulWidget {
   final String imagePath;
@@ -17,10 +18,12 @@ class HotelDetailsScreen extends StatefulWidget {
   });
 
   @override
-  State<HotelDetailsScreen> createState() => _HotelDetailsScreenState();
+  State<HotelDetailsScreen> createState() =>
+      _HotelDetailsScreenState();
 }
 
-class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
+class _HotelDetailsScreenState
+    extends State<HotelDetailsScreen> {
   bool isFavorite = false;
 
   @override
@@ -29,6 +32,7 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
       appBar: AppBar(
         title: const Text('Hotel Details'),
       ),
+
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -53,12 +57,27 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                         setState(() {
                           isFavorite = !isFavorite;
                         });
+
+                        ScaffoldMessenger.of(context)
+                            .showSnackBar(
+                          SnackBar(
+                            content: Text(
+                              isFavorite
+                                  ? 'Added to favorites'
+                                  : 'Removed from favorites',
+                            ),
+                            duration:
+                            const Duration(seconds: 2),
+                          ),
+                        );
                       },
                       icon: Icon(
                         isFavorite
                             ? Icons.favorite
                             : Icons.favorite_border,
-                        color: isFavorite ? Colors.red : Colors.black,
+                        color: isFavorite
+                            ? Colors.red
+                            : Colors.black,
                       ),
                     ),
                   ),
@@ -77,24 +96,20 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 10),
-
                   Row(
                     children: [
                       const Icon(Icons.location_on_outlined),
                       const SizedBox(width: 6),
-                      Text(
-                        widget.location,
-                        style: const TextStyle(
-                          fontSize: 16,
+                      Expanded(
+                        child: Text(
+                          widget.location,
+                          style: const TextStyle(fontSize: 16),
                         ),
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 12),
-
                   Row(
                     children: [
                       const Icon(
@@ -111,30 +126,18 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                       ),
                     ],
                   ),
-
                   const SizedBox(height: 20),
-
                   Wrap(
                     spacing: 8,
                     runSpacing: 8,
                     children: const [
-                      Chip(
-                        label: Text('Free Wi-Fi'),
-                      ),
-                      Chip(
-                        label: Text('Swimming Pool'),
-                      ),
-                      Chip(
-                        label: Text('Restaurant'),
-                      ),
-                      Chip(
-                        label: Text('Parking'),
-                      ),
+                      Chip(label: Text('Free Wi-Fi')),
+                      Chip(label: Text('Swimming Pool')),
+                      Chip(label: Text('Restaurant')),
+                      Chip(label: Text('Parking')),
                     ],
                   ),
-
                   const SizedBox(height: 24),
-
                   const Text(
                     'About this hotel',
                     style: TextStyle(
@@ -142,21 +145,21 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                       fontWeight: FontWeight.bold,
                     ),
                   ),
-
                   const SizedBox(height: 10),
-
                   const Text(
-                    'Enjoy a comfortable stay with modern rooms, excellent service and convenient facilities. HotelTrip helps you find the perfect place for your trip.',
+                    'Enjoy a comfortable stay with modern rooms, '
+                        'excellent service and convenient facilities. '
+                        'HotelTrip helps you find the perfect place '
+                        'for your trip.',
                     style: TextStyle(
                       fontSize: 16,
                       height: 1.5,
                     ),
                   ),
-
                   const SizedBox(height: 30),
-
                   Row(
-                    mainAxisAlignment: MainAxisAlignment.spaceBetween,
+                    mainAxisAlignment:
+                    MainAxisAlignment.spaceBetween,
                     children: [
                       Text(
                         '${widget.price} / night',
@@ -165,17 +168,25 @@ class _HotelDetailsScreenState extends State<HotelDetailsScreen> {
                           fontWeight: FontWeight.bold,
                         ),
                       ),
-                      ElevatedButton(
-                        onPressed: () {
-                          ScaffoldMessenger.of(context).showSnackBar(
-                            const SnackBar(
-                              content: Text(
-                                'Not applied yet',
+                      const SizedBox(width: 10),
+                      Expanded(
+                        child: ElevatedButton(
+                          onPressed: () {
+                            Navigator.push(
+                              context,
+                              MaterialPageRoute(
+                                builder: (context) =>
+                                    BookingScreen(
+                                      hotelName: widget.hotelName,
+                                      location: widget.location,
+                                      imagePath: widget.imagePath,
+                                      price: widget.price,
+                                    ),
                               ),
-                            ),
-                          );
-                        },
-                        child: const Text('Book Now'),
+                            );
+                          },
+                          child: const Text('Book Now'),
+                        ),
                       ),
                     ],
                   ),
