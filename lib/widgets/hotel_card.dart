@@ -34,23 +34,26 @@ class HotelCard extends StatelessWidget {
           children: [
             Stack(
               children: [
-                Image.asset(
-                  imagePath,
-                  height: 190,
-                  width: double.infinity,
-                  fit: BoxFit.cover,
-                  errorBuilder: (context, error, stackTrace) {
-                    return Container(
-                      height: 190,
-                      width: double.infinity,
-                      color: Colors.grey.shade300,
-                      child: const Icon(
-                        Icons.hotel,
-                        size: 60,
-                        color: Colors.grey,
-                      ),
-                    );
-                  },
+                Hero(
+                  tag: imagePath,
+                  child: Image.asset(
+                    imagePath,
+                    height: 190,
+                    width: double.infinity,
+                    fit: BoxFit.cover,
+                    errorBuilder: (context, error, stackTrace) {
+                      return Container(
+                        height: 190,
+                        width: double.infinity,
+                        color: Colors.grey.shade300,
+                        child: const Icon(
+                          Icons.hotel,
+                          size: 60,
+                          color: Colors.grey,
+                        ),
+                      );
+                    },
+                  ),
                 ),
                 Positioned(
                   top: 12,

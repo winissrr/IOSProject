@@ -304,7 +304,7 @@ class _BookingScreenState extends State<BookingScreen> {
               ),
               const SizedBox(height: 20),
               DropdownButtonFormField<int>(
-                value: guests,
+                initialValue: guests,
                 decoration: const InputDecoration(
                   labelText: 'Number of Guests',
                   prefixIcon: Icon(Icons.people_outline),

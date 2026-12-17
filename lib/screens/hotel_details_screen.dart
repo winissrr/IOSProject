@@ -32,7 +32,6 @@ class _HotelDetailsScreenState
       appBar: AppBar(
         title: const Text('Hotel Details'),
       ),
-
       body: SingleChildScrollView(
         child: Column(
           crossAxisAlignment: CrossAxisAlignment.start,
@@ -42,9 +41,12 @@ class _HotelDetailsScreenState
                 SizedBox(
                   height: 300,
                   width: double.infinity,
-                  child: Image.asset(
-                    widget.imagePath,
-                    fit: BoxFit.cover,
+                  child: Hero(
+                    tag: widget.imagePath,
+                    child: Image.asset(
+                      widget.imagePath,
+                      fit: BoxFit.cover,
+                    ),
                   ),
                 ),
                 Positioned(
@@ -57,7 +59,6 @@ class _HotelDetailsScreenState
                         setState(() {
                           isFavorite = !isFavorite;
                         });
-
                         ScaffoldMessenger.of(context)
                             .showSnackBar(
                           SnackBar(
