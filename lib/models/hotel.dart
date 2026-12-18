@@ -21,11 +21,23 @@ class Hotel {
     return Hotel(
       hotelName: json['hotelName'] as String,
       location: json['location'] as String,
-      city: json['location'] as String,
+      city: json['city'] as String? ?? json['location'] as String,
       country: json['country'] as String,
       imagePath: json['imagePath'] as String,
       rating: (json['rating'] as num).toDouble(),
       price: (json['price'] as num).toDouble(),
     );
+  }
+
+  Map<String, dynamic> toJson() {
+    return {
+      'hotelName': hotelName,
+      'location': location,
+      'city': city,
+      'country': country,
+      'imagePath': imagePath,
+      'rating': rating,
+      'price': price,
+    };
   }
 }
