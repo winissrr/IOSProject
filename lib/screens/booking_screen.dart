@@ -182,11 +182,14 @@ class _BookingScreenState extends State<BookingScreen> {
             children: [
               ClipRRect(
                 borderRadius: BorderRadius.circular(16),
-                child: Image.asset(
-                  widget.imagePath,
-                  height: 180,
+                child: SizedBox(
                   width: double.infinity,
-                  fit: BoxFit.cover,
+                  height: 500,
+                  child: Image.network(
+                    widget.imagePath,
+                    fit: BoxFit.cover,
+                    alignment: Alignment.center,
+                  ),
                 ),
               ),
               const SizedBox(height: 16),

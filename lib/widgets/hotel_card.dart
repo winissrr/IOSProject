@@ -36,11 +36,22 @@ class HotelCard extends StatelessWidget {
               children: [
                 Hero(
                   tag: imagePath,
-                  child: Image.asset(
+                  child: Image.network(
                     imagePath,
-                    height: 190,
+                    height: 300,
                     width: double.infinity,
                     fit: BoxFit.cover,
+                    loadingBuilder: (context, child, progress) {
+                      if (progress == null) return child;
+                      return Container(
+                        height: 190,
+                        width: double.infinity,
+                        color: Colors.grey.shade200,
+                        child: const Center(
+                          child: CircularProgressIndicator(),
+                        ),
+                      );
+                    },
                     errorBuilder: (context, error, stackTrace) {
                       return Container(
                         height: 190,
@@ -76,7 +87,7 @@ class HotelCard extends StatelessWidget {
                         ),
                         const SizedBox(width: 4),
                         Text(
-                          rating.toString(),
+                          rating.toStringAsFixed(1),
                           style: const TextStyle(
                             fontWeight: FontWeight.bold,
                           ),

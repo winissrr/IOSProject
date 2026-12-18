@@ -27,13 +27,32 @@ class HotelDetailsScreen extends StatelessWidget {
             Stack(
               children: [
                 SizedBox(
-                  height: 300,
+                  height: 400,
                   width: double.infinity,
                   child: Hero(
                     tag: hotel.imagePath,
-                    child: Image.asset(
+                    child: Image.network(
                       hotel.imagePath,
+                      width: double.infinity,
                       fit: BoxFit.cover,
+                      loadingBuilder: (context, child, progress) {
+                        if (progress == null) return child;
+                        return const Center(
+                          child: CircularProgressIndicator(),
+                        );
+                      },
+                      errorBuilder: (context, error, stackTrace) {
+                        return Container(
+                          color: Colors.grey.shade300,
+                          child: const Center(
+                            child: Icon(
+                              Icons.hotel,
+                              size: 70,
+                              color: Colors.grey,
+                            ),
+                          ),
+                        );
+                      },
                     ),
                   ),
                 ),
@@ -105,7 +124,7 @@ class HotelDetailsScreen extends StatelessWidget {
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        hotel.rating.toString(),
+                        hotel.rating.toStringAsFixed(1),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,

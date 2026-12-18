@@ -1,6 +1,6 @@
 import 'package:flutter/material.dart';
-import '../data/hotel_data.dart';
 import '../models/hotel.dart';
+import '../services/hotel_api_service.dart';
 import '../widgets/hotel_card.dart';
 import 'hotel_details_screen.dart';
 import 'favorites_screen.dart';
@@ -13,27 +13,46 @@ class HomeScreen extends StatefulWidget {
 }
 
 class _HomeScreenState extends State<HomeScreen> {
-  final TextEditingController _searchController = TextEditingController();
+  final TextEditingController _searchController =
+  TextEditingController();
+
+  final HotelApiService _apiService = HotelApiService();
+
+  late Future<List<Hotel>> _hotelsFuture;
+
+  List<Hotel> _hotels = [];
 
   String _searchQuery = '';
   String _selectedCity = 'All';
   double _maxPrice = 500;
 
+  @override
+  void initState() {
+    super.initState();
+    _hotelsFuture = _apiService.fetchHotels();
+  }
+
   List<Hotel> get _filteredHotels {
     final query = _searchQuery.trim().toLowerCase();
-
-    return hotels.where((hotel) {
+    return _hotels.where((hotel) {
       final matchesSearch =
           hotel.hotelName.toLowerCase().contains(query) ||
               hotel.city.toLowerCase().contains(query) ||
               hotel.country.toLowerCase().contains(query);
 
-      final matchesCity = _selectedCity == 'All' || hotel.city == _selectedCity;
+      final matchesCity =
+          _selectedCity == 'All' ||
+              hotel.city == _selectedCity;
 
       final matchesPrice = hotel.price <= _maxPrice;
-
       return matchesSearch && matchesCity && matchesPrice;
     }).toList();
+  }
+
+  void _retryLoading() {
+    setState(() {
+      _hotelsFuture = _apiService.fetchHotels();
+    });
   }
 
   @override
@@ -213,6 +232,7 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
+
   Widget _buildEmptyState(double horizontalPadding) {
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -244,6 +264,93 @@ class _HomeScreenState extends State<HomeScreen> {
     );
   }
 
+  Widget _buildLoadingState() {
+    return const Center(
+      child: Column(
+        mainAxisSize: MainAxisSize.min,
+        children: [
+          CircularProgressIndicator(),
+          SizedBox(height: 16),
+          Text('Loading hotels...'),
+        ],
+      ),
+    );
+  }
+
+  Widget _buildErrorState(Object error) {
+    return Center(
+      child: Padding(
+        padding: const EdgeInsets.all(24),
+        child: Column(
+          mainAxisSize: MainAxisSize.min,
+          children: [
+            const Icon(
+              Icons.error_outline,
+              color: Colors.red,
+              size: 60,
+            ),
+            const SizedBox(height: 16),
+            const Text(
+              'Something went wrong',
+              style: TextStyle(
+                fontSize: 20,
+                fontWeight: FontWeight.bold,
+              ),
+            ),
+            const SizedBox(height: 8),
+            const Text(
+              'Unable to load hotels. Please try again.',
+              textAlign: TextAlign.center,
+            ),
+            const SizedBox(height: 16),
+            ElevatedButton.icon(
+              onPressed: _retryLoading,
+              icon: const Icon(Icons.refresh),
+              label: const Text('Retry'),
+            ),
+          ],
+        ),
+      ),
+    );
+  }
+
+  Widget _buildHotelList(double horizontalPadding) {
+    final filteredHotels = _filteredHotels;
+    return ListView.builder(
+      padding: EdgeInsets.zero,
+      itemCount: filteredHotels.isEmpty
+          ? 1
+          : filteredHotels.length + 1,
+      itemBuilder: (context, index) {
+        if (index == 0) {
+          if (filteredHotels.isEmpty) {
+            return Column(
+              children: [
+                _buildHeader(horizontalPadding),
+                _buildEmptyState(horizontalPadding),
+              ],
+            );
+          }
+          return _buildHeader(horizontalPadding);
+        }
+        final hotel = filteredHotels[index - 1];
+        return Padding(
+          padding: EdgeInsets.symmetric(
+            horizontal: horizontalPadding,
+          ),
+          child: HotelCard(
+            imagePath: hotel.imagePath,
+            hotelName: hotel.hotelName,
+            location: hotel.location,
+            rating: hotel.rating,
+            price: hotel.price,
+            onTap: () => _openHotelDetails(hotel),
+          ),
+        );
+      },
+    );
+  }
+
   @override
   Widget build(BuildContext context) {
     return Scaffold(
@@ -269,40 +376,25 @@ class _HomeScreenState extends State<HomeScreen> {
               : constraints.maxWidth;
           final horizontalPadding =
           contentWidth < 420 ? 16.0 : 24.0;
-          final filteredHotels = _filteredHotels;
           return Center(
             child: SizedBox(
               width: contentWidth,
-              child: ListView.builder(
-                padding: EdgeInsets.zero,
-                itemCount: filteredHotels.isEmpty
-                    ? 1
-                    : filteredHotels.length + 1,
-                itemBuilder: (context, index) {
-                  if (index == 0) {
-                    if (filteredHotels.isEmpty) {
-                      return Column(
-                        children: [
-                          _buildHeader(horizontalPadding),
-                          _buildEmptyState(horizontalPadding),
-                        ],
-                      );
-                    }
-                    return _buildHeader(horizontalPadding);
+              child: FutureBuilder<List<Hotel>>(
+                future: _hotelsFuture,
+                builder: (context, snapshot) {
+                  if (snapshot.connectionState ==
+                      ConnectionState.waiting) {
+                    return _buildLoadingState();
                   }
-                  final hotel = filteredHotels[index - 1];
-                  return Padding(
-                    padding: EdgeInsets.symmetric(
-                      horizontal: horizontalPadding,
-                    ),
-                    child: HotelCard(
-                      imagePath: hotel.imagePath,
-                      hotelName: hotel.hotelName,
-                      location: hotel.location,
-                      rating: hotel.rating,
-                      price: hotel.price,
-                      onTap: () => _openHotelDetails(hotel),
-                    ),
+                  if (snapshot.hasError) {
+                    return _buildErrorState(snapshot.error!);
+                  }
+                  if (snapshot.hasData) {
+                    _hotels = snapshot.data!;
+                    return _buildHotelList(horizontalPadding);
+                  }
+                  return _buildErrorState(
+                    Exception('No hotel data available'),
                   );
                 },
               ),

@@ -16,4 +16,16 @@ class Hotel {
     required this.rating,
     required this.price,
   });
+
+  factory Hotel.fromJson(Map<String, dynamic> json) {
+    return Hotel(
+      hotelName: json['hotelName'] as String,
+      location: json['location'] as String,
+      city: json['location'] as String,
+      country: json['country'] as String,
+      imagePath: json['imagePath'] as String,
+      rating: (json['rating'] as num).toDouble(),
+      price: (json['price'] as num).toDouble(),
+    );
+  }
 }
