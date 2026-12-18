@@ -195,18 +195,12 @@ class _BookingScreenState extends State<BookingScreen> {
               const SizedBox(height: 16),
               Text(
                 widget.hotelName,
-                style: const TextStyle(
-                  fontSize: 24,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: const TextStyle(fontSize: 24, fontWeight: FontWeight.bold,),
               ),
               const SizedBox(height: 6),
               Row(
                 children: [
-                  const Icon(
-                    Icons.location_on_outlined,
-                    size: 18,
-                  ),
+                  const Icon(Icons.location_on_outlined, size: 18,),
                   const SizedBox(width: 5),
                   Text(widget.location),
                 ],
@@ -214,19 +208,12 @@ class _BookingScreenState extends State<BookingScreen> {
               const SizedBox(height: 8),
               Text(
                 '\$${pricePerNight.toStringAsFixed(0)} / night',
-                style: const TextStyle(
-                  fontSize: 18,
-                  fontWeight: FontWeight.bold,
-                  color: Colors.blue,
-                ),
+                style: const TextStyle(fontSize: 18, fontWeight: FontWeight.bold, color: Color(0xFFC5A675),),
               ),
               const SizedBox(height: 28),
               const Text(
                 'Personal Information',
-                style: TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold,),
               ),
               const SizedBox(height: 16),
               TextFormField(
@@ -259,21 +246,16 @@ class _BookingScreenState extends State<BookingScreen> {
                   if (value == null || value.isEmpty) {
                     return 'Please enter your email';
                   }
-
                   if (!value.contains('@') || !value.contains('.')) {
                     return 'Please enter a valid email';
                   }
-
                   return null;
                 },
               ),
               const SizedBox(height: 28),
               const Text(
                 'Booking Details',
-                style: TextStyle(
-                  fontSize: 21,
-                  fontWeight: FontWeight.bold,
-                ),
+                style: TextStyle(fontSize: 21, fontWeight: FontWeight.bold,),
               ),
               const SizedBox(height: 16),
               OutlinedButton.icon(
@@ -299,8 +281,7 @@ class _BookingScreenState extends State<BookingScreen> {
                 ),
                 style: OutlinedButton.styleFrom(
                   minimumSize: const Size(
-                    double.infinity,
-                    52,
+                    double.infinity, 52,
                   ),
                   alignment: Alignment.centerLeft,
                 ),
@@ -385,7 +366,7 @@ class _BookingScreenState extends State<BookingScreen> {
                           style: const TextStyle(
                             fontSize: 20,
                             fontWeight: FontWeight.bold,
-                            color: Colors.blue,
+                            color: Color(0xFFC5A675),
                           ),
                         ),
                       ],

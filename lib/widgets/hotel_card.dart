@@ -139,7 +139,7 @@ class HotelCard extends StatelessWidget {
                         style: const TextStyle(
                           fontSize: 17,
                           fontWeight: FontWeight.bold,
-                          color: Colors.blue,
+                          color: Color(0xFFC5A675),
                         ),
                       ),
                       const Row(
@@ -147,14 +147,14 @@ class HotelCard extends StatelessWidget {
                           Text(
                             'View details',
                             style: TextStyle(
-                              color: Colors.blue,
+                              color: Color(0xFFC5A675),
                               fontWeight: FontWeight.w600,
                             ),
                           ),
                           SizedBox(width: 4),
                           Icon(
                             Icons.arrow_forward,
-                            color: Colors.blue,
+                            color: Color(0xFFC5A675),
                             size: 18,
                           ),
                         ],
