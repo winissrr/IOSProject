@@ -1,33 +1,21 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
+import '../models/hotel.dart';
+import '../providers/favorites_provider.dart';
 import 'booking_screen.dart';
 
-class HotelDetailsScreen extends StatefulWidget {
-  final String imagePath;
-  final String hotelName;
-  final String location;
-  final String rating;
-  final String price;
+class HotelDetailsScreen extends StatelessWidget {
+  final Hotel hotel;
 
   const HotelDetailsScreen({
     super.key,
-    required this.imagePath,
-    required this.hotelName,
-    required this.location,
-    required this.rating,
-    required this.price,
+    required this.hotel,
   });
 
   @override
-  State<HotelDetailsScreen> createState() =>
-      _HotelDetailsScreenState();
-}
-
-class _HotelDetailsScreenState
-    extends State<HotelDetailsScreen> {
-  bool isFavorite = false;
-
-  @override
   Widget build(BuildContext context) {
+    final favoritesProvider = context.watch<FavoritesProvider>();
+    final isFavorite = favoritesProvider.isFavorite(hotel);
     return Scaffold(
       appBar: AppBar(
         title: const Text('Hotel Details'),
@@ -42,9 +30,9 @@ class _HotelDetailsScreenState
                   height: 300,
                   width: double.infinity,
                   child: Hero(
-                    tag: widget.imagePath,
+                    tag: hotel.imagePath,
                     child: Image.asset(
-                      widget.imagePath,
+                      hotel.imagePath,
                       fit: BoxFit.cover,
                     ),
                   ),
@@ -56,19 +44,17 @@ class _HotelDetailsScreenState
                     backgroundColor: Colors.white,
                     child: IconButton(
                       onPressed: () {
-                        setState(() {
-                          isFavorite = !isFavorite;
-                        });
-                        ScaffoldMessenger.of(context)
-                            .showSnackBar(
+                        context
+                            .read<FavoritesProvider>()
+                            .toggleFavorite(hotel);
+                        ScaffoldMessenger.of(context).showSnackBar(
                           SnackBar(
                             content: Text(
                               isFavorite
-                                  ? 'Added to favorites'
-                                  : 'Removed from favorites',
+                                  ? 'Removed from favorites'
+                                  : 'Added to favorites',
                             ),
-                            duration:
-                            const Duration(seconds: 2),
+                            duration: const Duration(seconds: 2),
                           ),
                         );
                       },
@@ -91,7 +77,7 @@ class _HotelDetailsScreenState
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
                   Text(
-                    widget.hotelName,
+                    hotel.hotelName,
                     style: const TextStyle(
                       fontSize: 28,
                       fontWeight: FontWeight.bold,
@@ -104,7 +90,7 @@ class _HotelDetailsScreenState
                       const SizedBox(width: 6),
                       Expanded(
                         child: Text(
-                          widget.location,
+                          hotel.location,
                           style: const TextStyle(fontSize: 16),
                         ),
                       ),
@@ -119,7 +105,7 @@ class _HotelDetailsScreenState
                       ),
                       const SizedBox(width: 6),
                       Text(
-                        widget.rating,
+                        hotel.rating.toString(),
                         style: const TextStyle(
                           fontSize: 16,
                           fontWeight: FontWeight.bold,
@@ -159,14 +145,14 @@ class _HotelDetailsScreenState
                   ),
                   const SizedBox(height: 30),
                   Row(
-                    mainAxisAlignment:
-                    MainAxisAlignment.spaceBetween,
                     children: [
-                      Text(
-                        '${widget.price} / night',
-                        style: const TextStyle(
-                          fontSize: 22,
-                          fontWeight: FontWeight.bold,
+                      Expanded(
+                        child: Text(
+                          '\$${hotel.price.toStringAsFixed(0)} / night',
+                          style: const TextStyle(
+                            fontSize: 20,
+                            fontWeight: FontWeight.bold,
+                          ),
                         ),
                       ),
                       const SizedBox(width: 10),
@@ -176,13 +162,12 @@ class _HotelDetailsScreenState
                             Navigator.push(
                               context,
                               MaterialPageRoute(
-                                builder: (context) =>
-                                    BookingScreen(
-                                      hotelName: widget.hotelName,
-                                      location: widget.location,
-                                      imagePath: widget.imagePath,
-                                      price: widget.price,
-                                    ),
+                                builder: (context) => BookingScreen(
+                                  hotelName: hotel.hotelName,
+                                  location: hotel.location,
+                                  imagePath: hotel.imagePath,
+                                  price: hotel.price.toString(),
+                                ),
                               ),
                             );
                           },

@@ -3,6 +3,7 @@ import '../data/hotel_data.dart';
 import '../models/hotel.dart';
 import '../widgets/hotel_card.dart';
 import 'hotel_details_screen.dart';
+import 'favorites_screen.dart';
 
 class HomeScreen extends StatefulWidget {
   const HomeScreen({super.key});
@@ -24,10 +25,11 @@ class _HomeScreenState extends State<HomeScreen> {
     return hotels.where((hotel) {
       final matchesSearch =
           hotel.hotelName.toLowerCase().contains(query) ||
-          hotel.city.toLowerCase().contains(query) ||
-          hotel.country.toLowerCase().contains(query);
-      final matchesCity =
-          _selectedCity == 'All' || hotel.city == _selectedCity;
+              hotel.city.toLowerCase().contains(query) ||
+              hotel.country.toLowerCase().contains(query);
+
+      final matchesCity = _selectedCity == 'All' || hotel.city == _selectedCity;
+
       final matchesPrice = hotel.price <= _maxPrice;
 
       return matchesSearch && matchesCity && matchesPrice;
@@ -45,32 +47,45 @@ class _HomeScreenState extends State<HomeScreen> {
       context,
       MaterialPageRoute<void>(
         builder: (context) => HotelDetailsScreen(
-          imagePath: hotel.imagePath,
-          hotelName: hotel.hotelName,
-          location: hotel.location,
-          rating: hotel.rating.toString(),
-          price: hotel.price.toString(),
+          hotel: hotel,
         ),
+      ),
+    );
+  }
+
+  void _openFavorites() {
+    Navigator.push(
+      context,
+      MaterialPageRoute<void>(
+        builder: (context) => const FavoritesScreen(),
       ),
     );
   }
 
   Widget _buildHeader(double horizontalPadding) {
     final filteredHotels = _filteredHotels;
-
     return Padding(
-      padding: EdgeInsets.fromLTRB(horizontalPadding, 20, horizontalPadding, 8),
+      padding: EdgeInsets.fromLTRB(
+        horizontalPadding, 20,
+        horizontalPadding, 8,
+      ),
       child: Column(
         crossAxisAlignment: CrossAxisAlignment.start,
         children: [
           const Text(
             'Find your perfect stay',
-            style: TextStyle(fontSize: 26, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 26,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
           Text(
             'Discover hotels for your next trip',
-            style: TextStyle(fontSize: 15, color: Colors.grey.shade600),
+            style: TextStyle(
+              fontSize: 15,
+              color: Colors.grey.shade600,
+            ),
           ),
           const SizedBox(height: 20),
           TextField(
@@ -80,24 +95,29 @@ class _HomeScreenState extends State<HomeScreen> {
               prefixIcon: const Icon(Icons.search),
               suffixIcon: _searchQuery.isNotEmpty
                   ? IconButton(
-                      tooltip: 'Clear search',
-                      icon: const Icon(Icons.clear),
-                      onPressed: () {
-                        _searchController.clear();
-                        setState(() => _searchQuery = '');
-                      },
-                    )
+                tooltip: 'Clear search',
+                icon: const Icon(Icons.clear),
+                onPressed: () {
+                  _searchController.clear();
+                  setState(() => _searchQuery = '');
+                },
+              )
                   : null,
               border: OutlineInputBorder(
                 borderRadius: BorderRadius.circular(12),
               ),
             ),
-            onChanged: (value) => setState(() => _searchQuery = value),
+            onChanged: (value) {
+              setState(() => _searchQuery = value);
+            },
           ),
           const SizedBox(height: 20),
           const Text(
             'Choose destination',
-            style: TextStyle(fontSize: 17, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 17,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 8),
           DropdownButtonFormField<String>(
@@ -113,13 +133,27 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             items: const [
-              DropdownMenuItem(value: 'All', child: Text('All destinations')),
-              DropdownMenuItem(value: 'Almaty', child: Text('Almaty')),
-              DropdownMenuItem(value: 'Dubai', child: Text('Dubai')),
-              DropdownMenuItem(value: 'Istanbul', child: Text('Istanbul')),
+              DropdownMenuItem(
+                value: 'All',
+                child: Text('All destinations'),
+              ),
+              DropdownMenuItem(
+                value: 'Almaty',
+                child: Text('Almaty'),
+              ),
+              DropdownMenuItem(
+                value: 'Dubai',
+                child: Text('Dubai'),
+              ),
+              DropdownMenuItem(
+                value: 'Istanbul',
+                child: Text('Istanbul'),
+              ),
             ],
             onChanged: (value) {
-              if (value != null) setState(() => _selectedCity = value);
+              if (value != null) {
+                setState(() => _selectedCity = value);
+              }
             },
           ),
           const SizedBox(height: 20),
@@ -128,7 +162,10 @@ class _HomeScreenState extends State<HomeScreen> {
               const Expanded(
                 child: Text(
                   'Maximum price per night',
-                  style: TextStyle(fontSize: 16, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 16,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               Text(
@@ -147,7 +184,9 @@ class _HomeScreenState extends State<HomeScreen> {
             divisions: 45,
             activeColor: Colors.blue,
             label: '\$${_maxPrice.toStringAsFixed(0)}',
-            onChanged: (value) => setState(() => _maxPrice = value),
+            onChanged: (value) {
+              setState(() => _maxPrice = value);
+            },
           ),
           const SizedBox(height: 12),
           Row(
@@ -155,12 +194,17 @@ class _HomeScreenState extends State<HomeScreen> {
               const Expanded(
                 child: Text(
                   'Recommended hotels',
-                  style: TextStyle(fontSize: 20, fontWeight: FontWeight.bold),
+                  style: TextStyle(
+                    fontSize: 20,
+                    fontWeight: FontWeight.bold,
+                  ),
                 ),
               ),
               Text(
                 '${filteredHotels.length} found',
-                style: TextStyle(color: Colors.grey.shade600),
+                style: TextStyle(
+                  color: Colors.grey.shade600,
+                ),
               ),
             ],
           ),
@@ -169,7 +213,6 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
     );
   }
-
   Widget _buildEmptyState(double horizontalPadding) {
     return Padding(
       padding: EdgeInsets.symmetric(
@@ -178,11 +221,18 @@ class _HomeScreenState extends State<HomeScreen> {
       ),
       child: Column(
         children: [
-          Icon(Icons.hotel_outlined, size: 60, color: Colors.grey.shade500),
+          Icon(
+            Icons.hotel_outlined,
+            size: 60,
+            color: Colors.grey.shade500,
+          ),
           const SizedBox(height: 12),
           const Text(
             'No hotels found',
-            style: TextStyle(fontSize: 18, fontWeight: FontWeight.bold),
+            style: TextStyle(
+              fontSize: 18,
+              fontWeight: FontWeight.bold,
+            ),
           ),
           const SizedBox(height: 6),
           const Text(
@@ -200,15 +250,25 @@ class _HomeScreenState extends State<HomeScreen> {
       appBar: AppBar(
         title: const Text(
           'HotelTrip',
-          style: TextStyle(fontWeight: FontWeight.bold),
+          style: TextStyle(
+            fontWeight: FontWeight.bold,
+          ),
         ),
+        actions: [
+          IconButton(
+            tooltip: 'Favorites',
+            icon: const Icon(Icons.favorite),
+            onPressed: _openFavorites,
+          ),
+        ],
       ),
       body: LayoutBuilder(
         builder: (context, constraints) {
           final contentWidth = constraints.maxWidth > 900
               ? 900.0
               : constraints.maxWidth;
-          final horizontalPadding = contentWidth < 420 ? 16.0 : 24.0;
+          final horizontalPadding =
+          contentWidth < 420 ? 16.0 : 24.0;
           final filteredHotels = _filteredHotels;
           return Center(
             child: SizedBox(
@@ -230,7 +290,6 @@ class _HomeScreenState extends State<HomeScreen> {
                     }
                     return _buildHeader(horizontalPadding);
                   }
-
                   final hotel = filteredHotels[index - 1];
                   return Padding(
                     padding: EdgeInsets.symmetric(
