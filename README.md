@@ -1,83 +1,198 @@
-# HotelTrip
+# HotelTrip 🏨
 
-HotelTrip is a Flutter mobile application for discovering hotels and viewing detailed information about accommodation options.
+**HotelTrip** is a cross-platform hotel discovery and booking application built with Flutter and Dart. The application allows users to explore hotels, search for destinations, filter hotels by price, view hotel details, manage favorites, and switch between light and dark themes.
 
-## Project Idea
+## Features
 
-Finding a suitable hotel can be inconvenient when users have to compare different accommodation options and navigate through large amounts of information.
-HotelTrip provides a simple and clear interface where users can discover recommended hotels, explore popular destinations, and open a detailed hotel page before making a booking decision.
+### 🏨 Hotel Discovery
+- Browse hotels loaded from a cloud REST API.
+- Search hotels by name, city, or country.
+- Filter hotels by destination.
+- Filter hotels by maximum price per night.
+- View hotel ratings, locations, images, and prices.
 
-## Problem the Project Solves
+### 📱 Hotel Details
+- Open detailed information about selected hotels.
+- Navigate between application screens.
+- Use Hero animations for smooth transitions.
 
-Travelers often need to spend time searching for hotels, comparing options, and finding important information such as location, rating, price, and available facilities.
-HotelTrip aims to solve this problem by bringing the most important hotel information into one simple interface.
+### ❤️ Favorites
+- Add and remove hotels from favorites.
+- Manage favorite hotels on a separate screen.
+- Synchronize favorite items across screens.
+- Save favorites locally using SharedPreferences.
+- Restore favorite hotels after restarting the application.
 
-Users can:
+### 🎨 Theme Management
+- Switch between Light Mode and Dark Mode.
+- Save the selected theme locally.
+- Restore the previously selected theme when the application starts.
 
-- search for hotels or destinations;
-- explore popular destinations;
-- view recommended hotels;
-- see hotel photos, locations, ratings, and prices;
-- open a detailed hotel page;
-- save a hotel as a favorite.
+### 🌐 REST API Integration
+- Retrieve hotel information from MockAPI.
+- Parse JSON responses into type-safe Dart model objects.
+- Handle loading, success, and error states.
+- Handle network errors and request timeouts.
+- Retry failed requests using the Retry button.
 
-## Target Users
+### 📅 Booking
+- Access the booking screen.
+- View and interact with the booking interface.
 
-HotelTrip is designed for:
+## Technologies Used
 
-- travelers looking for accommodation;
-- students and young people planning trips;
-- users who want to quickly compare hotel options;
-- families that want to quickly find the best option for high-quality vacation.
+| Technology | Purpose |
+|---|---|
+| Flutter | Cross-platform UI development |
+| Dart | Application programming language |
+| Provider | Global state management |
+| ChangeNotifier | State notifications |
+| HTTP | REST API communication |
+| MockAPI | Cloud API for hotel data |
+| SharedPreferences | Local data persistence |
+| Material Design | User interface components |
 
-## Main Features
+## Project Architecture
 
-### Home Screen
-
-The Home Screen contains:
-
-- HotelTrip application title;
-- hotel and destination search field;
-- popular destination chips;
-- recommended hotel cards;
-- hotel images;
-- location;
-- rating;
-- price per night.
-
-### Hotel Details Screen
-
-The Details Screen provides:
-
-- large hotel image;
-- hotel name;
-- location;
-- rating;
-- hotel facilities;
-- description;
-- price per night;
-- booking button;
-- favorite button.
-
-### Favorite Interaction
-
-Users can press the heart button to mark or unmark a hotel as a favorite.
-
-This feature uses `StatefulWidget` and `setState()` to update the interface dynamically.
-
-### Navigation
-
-The application uses Flutter's `Navigator` to move from the Home Screen to the Hotel Details Screen.
-
-
-## Project Structure
+The project follows a structured architecture to separate application logic, data models, screens, and reusable UI components.
 
 ```text
 lib/
-├── main.dart
+├── models/
+│   └── hotel.dart
+│
+├── providers/
+│   ├── favorites_provider.dart
+│   └── theme_provider.dart
+│
 ├── screens/
 │   ├── home_screen.dart
-│   └── hotel_details_screen.dart
+│   ├── hotel_details_screen.dart
+│   ├── favorites_screen.dart
+│   └── booking_screen.dart
+│
+├── services/
+│   └── hotel_api_service.dart
+│
 ├── widgets/
 │   └── hotel_card.dart
-└── models/
+│
+└── main.dart
+```
+
+## API Integration
+
+HotelTrip retrieves hotel information from a cloud-based MockAPI endpoint.
+
+**API Endpoint:**
+
+https://6b24f0e8b0d81f3ce2a09f99.mockapi.io/hotels
+
+The API provides hotel information, including:
+
+- Hotel name
+- Location
+- City and country
+- Image URL
+- Rating
+- Price per night
+
+The application uses the `Hotel` model to convert JSON responses into Dart objects.
+
+## State Management
+
+The application uses the Provider package with ChangeNotifier for global state management.
+
+- `FavoritesProvider` manages favorite hotels and notifies listening widgets when the favorites list changes.
+- `ThemeProvider` manages the selected application theme.
+- `context.watch()` listens for state changes.
+- `context.read()` accesses providers when performing actions.
+
+## Local Data Persistence
+
+SharedPreferences is used to store application data locally.
+
+The application persists:
+- Favorite hotels in JSON format.
+- The selected light or dark theme.
+
+Saved preferences are restored when the application is restarted.
+
+## Getting Started
+
+### Prerequisites
+
+Before running the project, make sure you have:
+
+- Flutter SDK installed.
+- Dart SDK installed.
+- Android Studio or IntelliJ IDEA.
+- An emulator or a supported device.
+
+### Installation
+
+1. Clone the repository:
+
+```bash
+git clone https://github.com/winissrr/IOSProject.git
+```
+
+2. Navigate to the project directory:
+
+```bash
+cd IOSProject
+```
+
+3. Install dependencies:
+
+```bash
+flutter pub get
+```
+
+4. Run the application:
+
+```bash
+flutter run
+```
+
+If dependencies are already downloaded, you can also use:
+
+```bash
+flutter run --no-pub
+```
+
+## Screenshots
+
+Screenshots of the application are provided below.
+
+### Home Screen
+![img.png](img.png)
+
+### Hotel Details
+![img_1.png](img_1.png)
+
+### Favorites
+![img_2.png](img_2.png)
+
+### Booking
+![img_3.png](img_3.png)
+
+### Dark Theme
+![img_4.png](img_4.png)
+
+## Project Information
+
+**Project:** HotelTrip  
+**Platform:** Cross-platform mobile application  
+**Framework:** Flutter  
+**Language:** Dart  
+**University:** Narxoz University  
+**Course:** Cross-Platform Mobile Application Development
+
+## Author
+
+Developed as an academic project for the Cross-Platform Mobile Application Development course.
+
+## License
+
+This project was created for educational purposes.
