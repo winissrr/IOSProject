@@ -1,7 +1,9 @@
 import 'package:flutter/material.dart';
+import 'package:provider/provider.dart';
 import '../models/hotel.dart';
 import '../services/hotel_api_service.dart';
 import '../widgets/hotel_card.dart';
+import '../providers/theme_provider.dart';
 import 'hotel_details_screen.dart';
 import 'favorites_screen.dart';
 
@@ -190,7 +192,7 @@ class _HomeScreenState extends State<HomeScreen> {
               Text(
                 '\$${_maxPrice.toStringAsFixed(0)}',
                 style: const TextStyle(
-                  color: Colors.blue,
+                  color: Color(0xFFC5A675),
                   fontWeight: FontWeight.bold,
                 ),
               ),
@@ -201,7 +203,7 @@ class _HomeScreenState extends State<HomeScreen> {
             min: 50,
             max: 500,
             divisions: 45,
-            activeColor: Colors.blue,
+            activeColor: const Color(0xFFC5A675),
             label: '\$${_maxPrice.toStringAsFixed(0)}',
             onChanged: (value) {
               setState(() => _maxPrice = value);
@@ -278,6 +280,9 @@ class _HomeScreenState extends State<HomeScreen> {
   }
 
   Widget _buildErrorState(Object error) {
+    final errorMessage = error
+        .toString()
+        .replaceFirst('Exception: ', '');
     return Center(
       child: Padding(
         padding: const EdgeInsets.all(24),
@@ -298,8 +303,8 @@ class _HomeScreenState extends State<HomeScreen> {
               ),
             ),
             const SizedBox(height: 8),
-            const Text(
-              'Unable to load hotels. Please try again.',
+            Text(
+              errorMessage,
               textAlign: TextAlign.center,
             ),
             const SizedBox(height: 16),
@@ -363,6 +368,18 @@ class _HomeScreenState extends State<HomeScreen> {
         ),
         actions: [
           IconButton(
+            tooltip: 'Change theme',
+            icon: Icon(
+              context.watch<ThemeProvider>().themeMode ==
+                  ThemeMode.dark
+                  ? Icons.light_mode
+                  : Icons.dark_mode,
+            ),
+            onPressed: () {
+              context.read<ThemeProvider>().toggleTheme();
+            },
+          ),
+          IconButton(
             tooltip: 'Favorites',
             icon: const Icon(Icons.favorite),
             onPressed: _openFavorites,
@@ -374,8 +391,7 @@ class _HomeScreenState extends State<HomeScreen> {
           final contentWidth = constraints.maxWidth > 900
               ? 900.0
               : constraints.maxWidth;
-          final horizontalPadding =
-          contentWidth < 420 ? 16.0 : 24.0;
+          final horizontalPadding = contentWidth < 420 ? 16.0 : 24.0;
           return Center(
             child: SizedBox(
               width: contentWidth,
